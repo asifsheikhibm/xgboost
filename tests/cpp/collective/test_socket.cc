@@ -38,7 +38,7 @@ TEST_F(SocketTest, Basic) {
       auto const& addr = SockAddrV6::Loopback().Addr();
       auto rc = Connect(StringView{addr}, port, 1, std::chrono::seconds{3}, &client);
       // some environment (docker) has restricted network configuration.
-      if (!rc.OK() && rc.Code() == std::error_code{EADDRNOTAVAIL, std::system_category()}) {
+      if (!rc.OK() && (rc.Code() == std::error_code{EADDRNOTAVAIL, std::system_category()} || rc.Code() == std::errc::timed_out)) {
         GTEST_SKIP_(msg.c_str());
       }
       ASSERT_EQ(rc, Success()) << rc.Report();

@@ -1,8 +1,8 @@
 name: Nightly ppc64le
 
 on:
-  schedule:
-    - cron: "0 7 * * *"  # Run once daily
+  # schedule:
+  #   - cron: "0 7 * * *"  # Run once daily
   workflow_dispatch:
 
 permissions:
@@ -19,8 +19,8 @@ jobs:
   cpu:
     name: Test XGBoost on IBM Power
     # IBM's runner allowlist excludes forks. See https://github.com/IBM/actionspz/issues/134.
-    if: github.repository == 'dmlc/xgboost' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-24.04-ppc64le-p10
+    if: github.repository == 'asifsheikhibm/xgboost'
+    runs-on: self-hosted
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7.0.1
