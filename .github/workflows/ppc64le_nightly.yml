@@ -20,7 +20,7 @@ jobs:
     name: Test XGBoost on IBM Power
     # IBM's runner allowlist excludes forks. See https://github.com/IBM/actionspz/issues/134.
     if: github.repository == 'asifsheikhibm/xgboost'
-    runs-on: self-hosted
+    runs-on: [self-hosted, PPC64LE, linux]
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7.0.1
